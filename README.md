@@ -29,12 +29,16 @@ These limits help prevent individual clients from consuming excessive bandwidth.
 ## Run
 
 ```bash
+mkdir -p ~/bin
+cp ~/ci-group-relay-linux-x86_64 ~/bin/relay
+chmod +x ~/bin/relay
+
 RUST_BACKTRACE=0 \
 RUST_LOG=error \
 CERT_CHAIN=/home/sth/relay/certs/.pem \
 CERT_KEY=/home/sth/relay/certs/.key \
 SMARTNET_RELAY_HOST=104.18.32.47 \
-/bin/ci-group-relay
+~/bin/relay
 ```
 
 Use `RUST_LOG=debug` for detailed logs.
