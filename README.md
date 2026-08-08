@@ -42,3 +42,36 @@ SMARTNET_RELAY_HOST=104.18.32.47 \
 ```
 
 Use `RUST_LOG=debug` for detailed logs.
+
+For a simple background process, use `nohup`:
+
+```bash
+cd ~/relay
+
+nohup env \
+  RUST_BACKTRACE=0 \
+  RUST_LOG=debug \
+  CERT_CHAIN=/home/admin/Desktop/rust/relay/certs/localhost.pem \
+  CERT_KEY=/home/admin/Desktop/rust/relay/certs/localhost.key \
+  SMARTNET_RELAY_HOST=127.0.0.1 \
+  ./bin/ci-group-relay \
+  > ./bin/relay.log 2>&1 &
+```
+
+Check that it's running:
+
+```bash
+ps aux | grep ci-group-relay
+```
+
+Watch the logs:
+
+```bash
+tail -f bin/relay.log
+```
+
+Stop it:
+
+```bash
+pkill -f ci-group-relay
+```
